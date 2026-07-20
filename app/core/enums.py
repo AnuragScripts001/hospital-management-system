@@ -1,0 +1,10 @@
+from enum import Enum
+
+class UserRole(str,Enum):
+    ADMIN = "ADMIN"
+    DOCTOR = "DOCTOR"
+    PATIENT = "PATIENT"
+    RECEPTIONIST = "RECEPTIONIST"
+    NURSE = "NURSE"
+    LAB_TECHNICIAN = "LAB_TECHNICIAN"
+    PHARMACIST = "PHARMACIST"
