@@ -2,6 +2,7 @@ from datetime import datetime, timedelta, timezone
 from jose import jwt, JWTError
 from app.core.config import settings
 from fastapi import HTTPException, status
+from app.schemas.token import TokenPayload
 
 ALGORITHM = settings.ALGORITHM
 ACCESS_TOKEN_EXPIRE_MINUTES = settings.ACCESS_TOKEN_EXPIRE_MINUTES
@@ -28,7 +29,7 @@ def create_access_token(data: dict) -> str:
     return encoded_jwt
 
 
-def decode_access_token(token: str) -> dict:
+def decode_access_token(token: str) -> TokenPayload:
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail="Could not validate credentials",
@@ -48,7 +49,7 @@ def decode_access_token(token: str) -> dict:
         if user_id is None or role is None:
             raise credentials_exception
 
-        return payload
+        return TokenPayload(**payload)
 
     except JWTError:
         raise credentials_exception

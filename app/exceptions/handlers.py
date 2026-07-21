@@ -1,8 +1,13 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from app.exceptions.auth import EmailAlreadyExistsException
-from app.exceptions.auth import InvalidCredentialsExceptions
+from app.exceptions.auth import (
+    EmailAlreadyExistsException,
+    InvalidCredentialsException,
+    InvalidTokenException,
+    UserInactiveException,
+)
+
 
 def register_exception_handlers(app: FastAPI):
 
@@ -18,12 +23,10 @@ def register_exception_handlers(app: FastAPI):
             },
         )
 
-
-
-    @app.exception_handler(InvalidCredentialsExceptions)
+    @app.exception_handler(InvalidCredentialsException)
     async def invalid_credentials_exception_handler(
         request: Request,
-        exc: InvalidCredentialsExceptions,
+        exc: InvalidCredentialsException,
     ):
         return JSONResponse(
             status_code=401,
@@ -31,3 +34,27 @@ def register_exception_handlers(app: FastAPI):
                 "detail": str(exc),
             },
         )
+
+    @app.exception_handler(InvalidTokenException)
+    async def invalid_token_exception_handler(
+        request: Request,
+        exc: InvalidTokenException,
+    ):
+        return JSONResponse(
+            status_code=401,
+            content={
+                "detail": str(exc),
+            },
+        )
+    
+    @app.exception_handler(UserInactiveException)
+    async def inactive_user_exception_handler(
+            request: Request,
+            exc: UserInactiveException,
+        ):
+            return JSONResponse(
+                status_code=403,
+                content={
+                    "detail": str(exc),
+                },
+            )

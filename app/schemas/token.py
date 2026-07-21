@@ -12,3 +12,7 @@ class TokenPayload(BaseModel):
     sub: str
     role: UserRole
     exp: int
+    
+class TokenResponse(BaseModel):
+    access_token: str
+    token_type: str

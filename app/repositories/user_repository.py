@@ -26,3 +26,9 @@ class UserRepository:
         self.db.commit()
         self.db.refresh(user)
         return user
+    
+    def is_active(self, user: User) -> bool:
+        return user.is_active
+    
+    def is_verified(self, user: User) -> bool:
+        return user.is_verified
