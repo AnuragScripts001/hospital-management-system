@@ -6,6 +6,7 @@ from app.exceptions.auth import (
     InvalidCredentialsException,
     InvalidTokenException,
     UserInactiveException,
+    PermissionDeniedException
 )
 
 
@@ -58,3 +59,15 @@ def register_exception_handlers(app: FastAPI):
                     "detail": str(exc),
                 },
             )
+            
+    @app.exception_handler(PermissionDeniedException)
+    async def permission_denied_handler(
+        request: Request,
+        exc: PermissionDeniedException,
+    ):
+        return JSONResponse(
+            status_code=403,
+            content={
+                "detail": str(exc),
+            },
+    )

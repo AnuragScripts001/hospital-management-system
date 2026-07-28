@@ -25,4 +25,9 @@ class UserInactiveException(Exception):
     def __init__(self):
          super().__init__("User Inactive")
         
-        
+
+class PermissionDeniedException(Exception):
+    """Raised when user does not have permission."""
+
+    def __init__(self):
+        super().__init__("You do not have permission to perform this action.")
