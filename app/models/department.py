@@ -1,5 +1,6 @@
 from sqlalchemy import String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy import Boolean
 
 from app.db.base import Base
 from app.db.base_model import BaseModel
@@ -18,6 +19,12 @@ class Department(Base, BaseModel):
     description: Mapped[str | None] = mapped_column(
         String(1000),
         nullable=True,
+    )
+    
+    is_active: Mapped[bool] = mapped_column(
+        Boolean,
+        default=True,
+        nullable=False,
     )
 
     doctors: Mapped[list["Doctor"]] = relationship(

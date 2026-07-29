@@ -8,6 +8,7 @@ from app.exceptions.auth import (
     UserInactiveException,
     PermissionDeniedException
 )
+from app.exceptions.department import DepartmentAlreadyExistsException, DepartmentNotFoundException
 
 
 def register_exception_handlers(app: FastAPI):
@@ -71,3 +72,19 @@ def register_exception_handlers(app: FastAPI):
                 "detail": str(exc),
             },
     )
+        
+    
+    @app.exception_handler(DepartmentAlreadyExistsException)
+    async def department_exists_handler(request: Request, exc: DepartmentAlreadyExistsException):
+        return JSONResponse(
+            status_code=409,
+            content={"detail": str(exc)},
+        )
+
+
+    @app.exception_handler(DepartmentNotFoundException)
+    async def department_not_found_handler(request: Request, exc: DepartmentNotFoundException):
+        return JSONResponse(
+            status_code=404,
+            content={"detail": str(exc)},
+        )
