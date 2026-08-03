@@ -8,7 +8,17 @@ from app.exceptions.auth import (
     UserInactiveException,
     PermissionDeniedException
 )
-from app.exceptions.department import DepartmentAlreadyExistsException, DepartmentNotFoundException
+from app.exceptions.department import (
+    DepartmentAlreadyExistsException,
+    DepartmentNotFoundException,
+)
+
+from app.exceptions.doctor import(
+    DoctorAlreadyExistsException,
+    DoctorLicenseAlreadyExistsException,
+    DoctorNotFoundException,
+    InvalidDoctorUserException,
+)
 
 
 def register_exception_handlers(app: FastAPI):
@@ -88,3 +98,35 @@ def register_exception_handlers(app: FastAPI):
             status_code=404,
             content={"detail": str(exc)},
         )
+        
+        
+        
+    @app.exception_handler(DoctorAlreadyExistsException)
+    async def doctor_already_exists_exception_handler(request: Request, exc: DoctorAlreadyExistsException):
+        return JSONResponse(
+            status_code=409,
+            content={"detail": str(exc)},
+        )
+        
+    @app.exception_handler(DoctorNotFoundException)
+    async def doctor_not_found_exception_handler(request: Request, exc: DoctorNotFoundException):
+        return JSONResponse(
+            status_code=404,
+            content={"detail": str(exc)},
+        )
+        
+    @app.exception_handler(DoctorLicenseAlreadyExistsException)
+    async def doctor_licence_already_exists_exception_handler(request: Request, exc: DoctorLicenseAlreadyExistsException):
+        return JSONResponse(
+            status_code=409,
+            content={"detail": str(exc)},
+        )
+        
+        
+    @app.exception_handler(InvalidDoctorUserException)
+    async def invalid_doctor_user_exception_hanlder(request: Request, exc: InvalidDoctorUserException):
+        return JSONResponse(
+            status_code=400,
+            content={"detail": str(exc)},
+        )
+        
