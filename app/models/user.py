@@ -8,6 +8,7 @@ from app.db.base_model import BaseModel
 from app.core.enums import UserRole
 
 
+
 class User(Base, BaseModel):
     __tablename__ = "users"
     
@@ -57,3 +58,8 @@ class User(Base, BaseModel):
         back_populates="user",
         uselist=False
     )
+    
+    patient: Mapped["Patient"] = relationship(
+    back_populates="user",
+    uselist=False,
+)

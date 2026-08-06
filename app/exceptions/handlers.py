@@ -20,6 +20,12 @@ from app.exceptions.doctor import(
     InvalidDoctorUserException,
 )
 
+from app.exceptions.patient import (
+    PatientNotFoundException,
+    PatientAlreadyExistsException,
+    InvalidPatientUserException,
+)
+
 
 def register_exception_handlers(app: FastAPI):
 
@@ -130,3 +136,42 @@ def register_exception_handlers(app: FastAPI):
             content={"detail": str(exc)},
         )
         
+        
+    @app.exception_handler(PatientNotFoundException)
+    async def patient_not_found_exception_handler(
+        request: Request,
+        exc: PatientNotFoundException,
+    ):
+        return JSONResponse(
+            status_code=404,
+            content={
+                "detail": str(exc),
+            },
+        )
+
+
+    @app.exception_handler(PatientAlreadyExistsException)
+    async def patient_already_exists_exception_handler(
+        request: Request,
+        exc: PatientAlreadyExistsException,
+    ):
+        return JSONResponse(
+            status_code=409,
+            content={
+                "detail": str(exc),
+            },
+        )
+
+
+    @app.exception_handler(InvalidPatientUserException)
+    async def invalid_patient_user_exception_handler(
+        request: Request,
+        exc: InvalidPatientUserException,
+    ):
+        return JSONResponse(
+            status_code=400,
+            content={
+                "detail": str(exc),
+            },
+        )
+            
